@@ -394,3 +394,21 @@ body{font-size:15px}
  .back-top{order:4}
  .footer-partner{order:5;flex:0 0 100%;padding:12px 0 4px}
 }
+
+
+/* Slightly larger, more comfortable reading sizes */
+body{font-size:16px}
+.hero-intro{font-size:13px}
+.about-copy>p:not(.eyebrow){font-size:13px}
+.about-copy .about-lead{font-size:15px!important}
+.section-side-copy{font-size:12px}
+.brand-intro{font-size:12px}
+.audience-note p{font-size:10px}
+.performance-row{font-size:11px}
+.rate-intro{font-size:10px}
+.rate-row{font-size:11px}
+.rate-note{font-size:9px}
+.contact-copy>p:not(.eyebrow){font-size:12px}
+.contact-detail a,.contact-detail strong{font-size:13px}
+.contact-socials a{font-size:10px}
+.footer-copy{font-size:11px}
