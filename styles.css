@@ -587,3 +587,15 @@ body[data-theme="dark"] .section-work{background:#101b15}
  .footer-inner{gap:12px;padding:25px 0}.footer-partner{order:5}
 }
 @media(prefers-reduced-motion:reduce){.main-nav a:after,.video-link-card,.photo-tile img,.brand-list span{transition:none}}
+
+/* Keep the full hero frame visible on every screen size, matching desktop composition. */
+.hero-fullscreen .hero-video{object-fit:contain;object-position:center;background:#101010}
+@media(max-width:700px){
+ .hero.hero-fullscreen{align-items:center;min-height:620px;padding:0 6vw}
+ .hero-fullscreen .hero-video{object-fit:contain;object-position:center}
+ .hero-fullscreen:before{background:linear-gradient(90deg,rgba(15,30,23,.78),rgba(15,30,23,.38) 65%,rgba(15,30,23,.12)),linear-gradient(0deg,rgba(15,30,23,.42),transparent 55%)}
+ .hero-fullscreen .hero-copy{width:min(620px,76vw);padding:24px 0}
+ .hero-fullscreen .hero-copy h1{font-size:clamp(52px,12vw,88px)}
+ .hero-fullscreen .hero-script{font-size:clamp(20px,5vw,28px)}
+ .hero-fullscreen .hero-intro{font-size:11px;max-width:390px}
+}
