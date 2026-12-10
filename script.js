@@ -46,3 +46,13 @@ if (inquiryForm) {
     window.location.href = `mailto:jannatulsharna393@gmail.com?subject=${subject}&body=${body}`;
   });
 }
+
+const photoLightbox=document.getElementById('photoLightbox');
+const photoLightboxImage=document.getElementById('photoLightboxImage');
+if(photoLightbox&&photoLightboxImage){
+ document.querySelectorAll('.photo-tile[data-full]').forEach(tile=>tile.addEventListener('click',()=>{photoLightboxImage.src=tile.dataset.full;photoLightboxImage.alt=tile.querySelector('img')?.alt||'Portfolio photograph';photoLightbox.classList.add('open');document.body.style.overflow='hidden';}));
+ const closePhotoLightbox=()=>{photoLightbox.classList.remove('open');photoLightboxImage.removeAttribute('src');document.body.style.overflow='';};
+ document.getElementById('closePhotoLightbox')?.addEventListener('click',closePhotoLightbox);
+ photoLightbox.addEventListener('click',event=>{if(event.target===photoLightbox)closePhotoLightbox();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closePhotoLightbox();});
+}
