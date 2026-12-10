@@ -56,3 +56,24 @@ if(photoLightbox&&photoLightboxImage){
  photoLightbox.addEventListener('click',event=>{if(event.target===photoLightbox)closePhotoLightbox();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closePhotoLightbox();});
 }
+
+
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle){
+ const savedTheme=localStorage.getItem('jannatul-theme');
+ const initialTheme=savedTheme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const applyTheme=theme=>{
+  document.body.dataset.theme=theme;
+  const dark=theme==='dark';
+  themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  themeToggle.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');
+  themeToggle.innerHTML=dark?'<span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span>':'<span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#151a17':'#FFF5E9');
+ };
+ applyTheme(initialTheme);
+ themeToggle.addEventListener('click',()=>{
+  const next=document.body.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('jannatul-theme',next);
+  applyTheme(next);
+ });
+}
