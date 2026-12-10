@@ -412,3 +412,16 @@ body{font-size:16px}
 .contact-detail a,.contact-detail strong{font-size:13px}
 .contact-socials a{font-size:10px}
 .footer-copy{font-size:11px}
+
+
+/* Mobile hero keeps the same full-frame composition as desktop */
+@media(max-width:700px){
+  .hero.hero-fullscreen{height:calc(100svh - 31px);min-height:540px;padding:0 6vw;align-items:center}
+  .hero-fullscreen .hero-video{object-fit:contain;object-position:center}
+  .hero-fullscreen:before{background:linear-gradient(90deg,rgba(12,18,16,.78),rgba(12,18,16,.28) 56%,rgba(12,18,16,.08)),linear-gradient(0deg,rgba(12,18,16,.3),transparent 48%)}
+  .hero-fullscreen .hero-copy{width:min(620px,72vw);padding:24px 0}
+  .hero-fullscreen .hero-copy h1{font-size:clamp(52px,12vw,88px)}
+  .hero-fullscreen .hero-script{font-size:clamp(20px,5vw,28px)}
+  .hero-fullscreen .hero-intro{max-width:390px;font-size:11px}
+  .hero-fullscreen .hero-bottom-note{left:6vw;bottom:15px}
+}
