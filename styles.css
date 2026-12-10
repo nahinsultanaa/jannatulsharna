@@ -376,3 +376,21 @@ body[data-theme="dark"] .site-footer{background:#0d120f}
 body[data-theme="dark"] .nav-cta{border-color:var(--green)}
 body[data-theme="dark"] .main-nav{color:#edf2ec}
 @media(max-width:700px){body[data-theme="dark"] .main-nav{background:#1b231e;border-color:var(--line)}body[data-theme="dark"] .menu-toggle span{background:#edf2ec}}
+
+
+/* Readability and visible centered branding partner */
+body{font-size:15px}
+:where(p,a,small,li,label,button){font-size:max(10px,calc(1em + 1px))}
+.footer-inner{min-height:126px;flex-wrap:wrap;row-gap:10px;padding:18px 0 14px}
+.footer-partner{flex:0 0 100%;order:5;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 0 2px;color:#fff;font-size:10px;letter-spacing:.18em;opacity:1;visibility:visible}
+.footer-partner a{display:inline-block;color:#ff9aa1;font-size:13px;line-height:1.5;font-weight:700;letter-spacing:.13em;text-decoration:underline;text-underline-offset:4px}
+.footer-partner a:hover{color:#fff}
+.footer-copy{font-size:10px}
+@media(max-width:700px){
+ .footer-inner{min-height:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:20px 0 16px;text-align:center}
+ .footer-brand{flex:0 0 100%;text-align:center}
+ .footer-inner p{flex:0 0 100%;order:2}
+ .footer-copy{flex:0 0 100%;order:3;text-align:center}
+ .back-top{order:4}
+ .footer-partner{order:5;flex:0 0 100%;padding:12px 0 4px}
+}
