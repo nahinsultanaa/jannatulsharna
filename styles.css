@@ -349,3 +349,30 @@ a.social-stat:hover { background:rgba(244,91,105,.06); }
 .hero-fullscreen .hero-bottom-note{left:22px;bottom:15px}
 .video-links-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo-tile{aspect-ratio:3/4}
 }
+
+/* Theme switch + footer branding partner */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--green);padding:9px 11px;font:500 9px var(--sans);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--pink);color:var(--pink)}
+.theme-icon{font-size:15px;line-height:1}
+.footer-partner{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:7px;letter-spacing:.16em;color:rgba(255,245,233,.55)}
+.footer-partner a{font-size:10px;letter-spacing:.12em;color:#ff8790;font-weight:600}
+.footer-partner a:hover{color:#fff}
+@media(max-width:700px){.theme-toggle{margin-left:auto;margin-right:10px;padding:8px}.theme-label{display:none}.footer-partner{order:4;width:100%;padding:12px 0 2px}.footer-inner p{order:3}.footer-copy{order:2}}
+body[data-theme="dark"]{--cream:#151a17;--green:#edf2ec;--green-2:#c4d0c6;--white:#242b26;--ink-soft:#a8b4aa;--line:rgba(231,241,232,.16);background:#151a17;color:#edf2ec}
+body[data-theme="dark"] .site-header{border-color:var(--line)}
+body[data-theme="dark"] .brand-mark{color:#edf2ec}
+body[data-theme="dark"] .brand-name small,body[data-theme="dark"] .section-side-copy,body[data-theme="dark"] .about-copy>p:not(.eyebrow),body[data-theme="dark"] .hero-intro{color:#c4cec6}
+body[data-theme="dark"] .section-about,body[data-theme="dark"] .services-section{background:#1b231e}
+body[data-theme="dark"] .video-link-card{background:#202a23;border-color:var(--line)}
+body[data-theme="dark"] .video-link-card:hover{background:#29362d}
+body[data-theme="dark"] .video-link-card small,body[data-theme="dark"] .performance-row,body[data-theme="dark"] .audience-note p{color:#c4cec6}
+body[data-theme="dark"] .brands-section{background:#242c26}
+body[data-theme="dark"] .brand-intro{color:#c4cec6}
+body[data-theme="dark"] .brand-list span{background:#1b231e;border-color:var(--line);color:#edf2ec}
+body[data-theme="dark"] .brand-list .brand-more{background:transparent;color:#ff8790}
+body[data-theme="dark"] .rate-card{background:#26392e}
+body[data-theme="dark"] .contact-card{background:#202a23}
+body[data-theme="dark"] .site-footer{background:#0d120f}
+body[data-theme="dark"] .nav-cta{border-color:var(--green)}
+body[data-theme="dark"] .main-nav{color:#edf2ec}
+@media(max-width:700px){body[data-theme="dark"] .main-nav{background:#1b231e;border-color:var(--line)}body[data-theme="dark"] .menu-toggle span{background:#edf2ec}}
