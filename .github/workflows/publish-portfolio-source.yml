@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Jannatul_Sharna_Updated_Portfolio_Website.zip'
       - '.github/workflows/publish-portfolio-source.yml'
   workflow_dispatch:
 
@@ -15,21 +14,28 @@ jobs:
   extract-and-commit:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out current main branch
         uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: true
+      - name: Retrieve original uploaded archive
+        uses: actions/checkout@v4
+        with:
+          ref: fcda0c047a9392b0ddbc3e4a38b36e27f0f88f84
+          path: source-archive
+          persist-credentials: false
       - name: Extract website files
         run: |
           set -euo pipefail
-          test -f Jannatul_Sharna_Updated_Portfolio_Website.zip
+          ARCHIVE="source-archive/Jannatul_Sharna_Updated_Portfolio_Website.zip"
+          test -f "$ARCHIVE"
           mkdir -p /tmp/portfolio-source
-          unzip -q -o Jannatul_Sharna_Updated_Portfolio_Website.zip -d /tmp/portfolio-source
+          unzip -q -o "$ARCHIVE" -d /tmp/portfolio-source
           SOURCE_DIR="$(find /tmp/portfolio-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -n "$SOURCE_DIR"
           cp -a "$SOURCE_DIR"/. .
-          rm -f Jannatul_Sharna_Updated_Portfolio_Website.zip
+          rm -rf source-archive
       - name: Commit extracted source
         run: |
           set -euo pipefail
